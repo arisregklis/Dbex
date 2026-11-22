@@ -22,11 +22,14 @@ create table Region(
 
 create table Supplier(
     Supplier_id int not null primary key,
-    Supplier_Afm char(9) not null,
+    Supplier_Afm char(9) unique not null,
     Supplier_name varchar(100) not null,
-    Supplier_address varchar(500) not null,
     Supplier_phone varchar(15) not null,
     Region_id int not null,
+    Supplier_street varchar(100) not null,
+    Supplier_number varchar(10) not null,
+    Supplier_city varchar(50) not null,
+    Supplier_zip char(5) not null,
     Foreign key (Region_id) references Region(Region_id)
 );
 create table Product_Supplier(
@@ -50,13 +53,17 @@ create table Purchase(
 create table Customer(
     Customer_id int not null primary key,
     Customer_name varchar(100) not null,
-    Customer_address varchar(500) not null,
+    Customer_street varchar(100) not null,
+    Customer_number varchar(10) not null,
+    Customer_city varchar(50) not null,
+    Customer_zip char(5) not null,    
     Customer_phone varchar(15) not null,
-    Customer_Afm char(9) not null,
+    Customer_Afm char(9) unique not null,
     Region_id int not null,
     Foreign key (Region_id) references Region(Region_id)
 
 );
+
 
 create table Orders(
     Orders_id int not null primary key,
@@ -74,18 +81,13 @@ create table Orders(
     Primary key (Orders_id, Product_id)
  );
 
-
-
-
-
 create table Frequent_Customer(
     Customer_id int not null primary key,
     Frequent_Customer_CreditLimit decimal(10,2) not null check (Frequent_Customer_CreditLimit >=0) , 
-    Frequent_Customer_balance decimal(10,2) not null check (Frequent_Customer_balance >=0) ,
+    Frequent_Customer_balance decimal(10,2) not null check (Frequent_Customer_balance >= 0),
+    check (Frequent_Customer_balance <= Frequent_Customer_CreditLimit),
     Foreign key (Customer_id) references Customer(Customer_id)
 );
-
-
 
 create table Payment(
     Payment_date date not null,
