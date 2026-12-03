@@ -1,6 +1,3 @@
--- inserts_final.sql : όλα τα INSERT (Παραδοτέο 1 διορθωμένα + δεδομένα Παραδοτέου 2)
--- Τρέχει μετά το Dbtables.sql
-
 INSERT INTO Region VALUES (1, 'Χαλάνδρι', 50000);
 INSERT INTO Region VALUES (2, 'Γλυφάδα', 80000);
 INSERT INTO Region VALUES (3, 'Κολωνάκι', 5000);
@@ -37,7 +34,6 @@ INSERT INTO Product_Supplier (Product_id, Supplier_id) VALUES (11, 2);
 INSERT INTO Product_Supplier (Product_id, Supplier_id) VALUES (21, 3);
 INSERT INTO Product_Supplier (Product_id, Supplier_id) VALUES (31, 4);
 
-
 INSERT INTO Purchase VALUES (20, '2026-11-19', 1000, 11, 1);
 INSERT INTO Purchase VALUES (21,'2026-10-05', 800, 11, 2);
 INSERT INTO Purchase VALUES (22, '2026-08-28', 140, 21, 3);
@@ -53,20 +49,12 @@ INSERT INTO Order_Product VALUES (112, 31, 1);
 INSERT INTO Order_Product VALUES (113, 41, 10);
 INSERT INTO Order_Product VALUES (114, 11, 7);
 
-
 INSERT INTO Payment VALUES ('2026-08-11', '12:36:54', 35.00, 10);
 INSERT INTO Payment VALUES ('2026-04-04', '15:29:19', 15.40, 11);
 
--- =====================================================================
--- Επιπλέον δεδομένα για το Παραδοτέο 2 (το ελάχιστο που χρειάζεται)
--- =====================================================================
-
--- Νέοι προμηθευτές (για να υπάρχει προϊόν με 5 προμηθευτές -> Q14)
 INSERT INTO Supplier (Supplier_id, Supplier_Afm, Supplier_name, Supplier_street, Supplier_number, Supplier_city, Supplier_zip, Supplier_phone, Region_id) VALUES (5, '777123456', 'Κυκλάδες Τρόφιμα Α.Ε.', 'Σκουφά', '12', 'Αθήνα', '10673', '2103334444', 3);
 INSERT INTO Supplier (Supplier_id, Supplier_Afm, Supplier_name, Supplier_street, Supplier_number, Supplier_city, Supplier_zip, Supplier_phone, Region_id) VALUES (6, '666987123', 'Δυτική Αττική Εφόδια Ο.Ε.', 'Θηβών', '300', 'Περιστέρι', '12134', '2105556666', 4);
 
--- Προϊόν-Προμηθευτής (Q13, Q14)
--- 11: προμηθευτές 1,2,3,5,6 (5 προμηθευτές) | 21: 1,3 (ίδια περιοχή) | 31: 2,4 (ίδια περιοχή) | 41: 4,5 (διαφορετικές)
 INSERT INTO Product_Supplier (Product_id, Supplier_id) VALUES (11, 3);
 INSERT INTO Product_Supplier (Product_id, Supplier_id) VALUES (11, 5);
 INSERT INTO Product_Supplier (Product_id, Supplier_id) VALUES (11, 6);
@@ -75,21 +63,19 @@ INSERT INTO Product_Supplier (Product_id, Supplier_id) VALUES (31, 2);
 INSERT INTO Product_Supplier (Product_id, Supplier_id) VALUES (41, 4);
 INSERT INTO Product_Supplier (Product_id, Supplier_id) VALUES (41, 5);
 
--- Πληρωμές 2022 (Q2: Μάιος, Q5: διάφοροι μήνες)
 INSERT INTO Payment VALUES ('2022-02-05', '10:30:00', 25.00, 10);
 INSERT INTO Payment VALUES ('2022-02-18', '17:15:00', 20.00, 11);
-INSERT INTO Payment VALUES ('2022-05-10', '11:00:00', 15.00, 10);   -- εκτός 12/5-22/5
-INSERT INTO Payment VALUES ('2022-05-12', '10:15:00', 40.00, 10);   -- μέσα
-INSERT INTO Payment VALUES ('2022-05-15', '12:30:00', 25.00, 11);   -- μέσα
-INSERT INTO Payment VALUES ('2022-05-20', '17:45:00', 30.00, 10);   -- μέσα
-INSERT INTO Payment VALUES ('2022-05-22', '09:00:00', 20.00, 11);   -- μέσα
-INSERT INTO Payment VALUES ('2022-05-25', '13:20:00', 35.00, 11);   -- εκτός 12/5-22/5
+INSERT INTO Payment VALUES ('2022-05-10', '11:00:00', 15.00, 10);
+INSERT INTO Payment VALUES ('2022-05-12', '10:15:00', 40.00, 10);
+INSERT INTO Payment VALUES ('2022-05-15', '12:30:00', 25.00, 11);
+INSERT INTO Payment VALUES ('2022-05-20', '17:45:00', 30.00, 10);
+INSERT INTO Payment VALUES ('2022-05-22', '09:00:00', 20.00, 11);
+INSERT INTO Payment VALUES ('2022-05-25', '13:20:00', 35.00, 11);
 INSERT INTO Payment VALUES ('2022-07-05', '10:30:00', 40.00, 10);
 INSERT INTO Payment VALUES ('2022-07-18', '17:15:00', 30.00, 11);
 INSERT INTO Payment VALUES ('2022-10-05', '10:30:00', 35.00, 10);
 INSERT INTO Payment VALUES ('2022-10-18', '17:15:00', 15.00, 11);
 
--- Παραγγελίες 2021 (Μάρτιος, Ιούνιος, Σεπτέμβριος, Δεκέμβριος -> Q11)
 INSERT INTO Orders VALUES (1101, '2021-03-10', '2021-03-11', 10);
 INSERT INTO Orders VALUES (1102, '2021-06-14', '2021-06-15', 11);
 INSERT INTO Orders VALUES (1103, '2021-09-08', '2021-09-09', 12);
@@ -101,7 +87,6 @@ INSERT INTO Order_Product VALUES (1103, 41, 25);
 INSERT INTO Order_Product VALUES (1103, 11, 30);
 INSERT INTO Order_Product VALUES (1104, 31, 50);
 
--- Παραγγελίες 2022 (ίδιοι μήνες, 2 πελάτες τον μήνα -> Q3, Q7-Q12)
 INSERT INTO Orders VALUES (2201, '2022-03-07', '2022-03-08', 10);
 INSERT INTO Orders VALUES (2202, '2022-03-21', '2022-03-22', 12);
 INSERT INTO Orders VALUES (2203, '2022-06-09', '2022-06-10', 11);
@@ -123,8 +108,6 @@ INSERT INTO Order_Product VALUES (2207, 11, 70);
 INSERT INTO Order_Product VALUES (2207, 41, 30);
 INSERT INTO Order_Product VALUES (2208, 21, 25);
 
--- Παραγγελίες Ιανουαρίου 2023 (Q6)
--- Πελάτης 12: 800x2.20 + 300x4.00 = 2960€ -> ΠΑΝΩ από 2500 | Πελάτης 10: 400x2.80 + 200x4.00 = 1920€ -> ΚΑΤΩ
 INSERT INTO Orders VALUES (2301, '2023-01-09', '2023-01-10', 12);
 INSERT INTO Orders VALUES (2302, '2023-01-16', '2023-01-17', 10);
 INSERT INTO Order_Product VALUES (2301, 11, 800);
